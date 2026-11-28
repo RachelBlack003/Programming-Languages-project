@@ -24,7 +24,17 @@ end
 
 class Rouge < Character #using inheritence to make a new class
     def attack #changes the attack
-            "#{@name} the rouge attacked for #{@attack} dammage 5 times!"
+            @attack = @attack / 2 #Rogue has half attack power but attacks multiple times based on their speed
+            "#{@name} the rouge attacked for #{@attack} dammage #{@speed} times!"
+    end
+end
+
+class Tank < Character #using inheritence to make a new class
+    def hp #changes the hp
+      @hp = @hp + 5 #tanks have bonus HP
+    end  
+    def speed #changes the speed
+      @speed = @speed / 2 #tanks are slower to balance their high HP
     end
 end
 
@@ -40,3 +50,7 @@ puts rouge.attack() #attack does something different
 
 #.speed() still works even though it wasn't declared by Rouge
 puts "The backstabber's speed is #{character.speed()}"
+
+tank = Tank.new("Ironclad", 1, 2, 3, 4)
+puts tank.attack() #attack roughly the same as base character
+puts "The ironclad's speed is #{tank.speed()}"
