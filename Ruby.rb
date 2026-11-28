@@ -79,11 +79,26 @@ puts "The ironclad's speed is #{tank.speed()}"
 # end
 # 
 
-class TurnQueue
+class TurnQueue 
+  #keeps track of the turn order. A player with twice
+  #the speed of the enemy should move twice as often
+  #
+  #Keeps a list with JUST the player and enemy. The one at the
+  #front of the list moves next
+  #
+  #After, the one that just moved will go first if it's speed
+  #is high enough
+  #
+  #Otherwise it will go to the back of the list and the speedOfLast
+  #will be set to the new one in the back
+  #
+  #Each turn, speedOfLast increments by 1, to keep track of how long
+  #It's been since the character moved.
   attr_reader :player
   attr_reader :enemy
   attr_accessor :turnQueue
   attr_accessor :speedOfLast
+
 
   def initialize(player, enemy)
     @player = player
@@ -98,6 +113,8 @@ class TurnQueue
     end
   end
 
+#call this whenever you want to figure out who is next. It will
+#return the whole character class.
   def getNextInTurn()
     if @turnQueue.first.speed > @speedOfLast
       @speedOfLast += 1
