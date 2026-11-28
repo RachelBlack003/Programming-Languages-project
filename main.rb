@@ -1,6 +1,8 @@
 require_relative 'classes'
 
-def initializePlayer #first time that runs
+def initializePlayer #first thing that runs
+  # Returns:
+  #   playerChar, enemy classes
   raise notImplementedError "initializePlayer has not been implemented"
 end
 
