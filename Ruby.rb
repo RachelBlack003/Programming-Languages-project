@@ -30,11 +30,12 @@ class Rouge < Character #using inheritence to make a new class
 end
 
 class Tank < Character #using inheritence to make a new class
-    def hp #changes the hp
-      @hp = @hp + 5 #tanks have bonus HP
-    end  
-    def speed #changes the speed
-      @speed = @speed / 2 #tanks are slower to balance their high HP
+    def initialize(name, hp, attack, defence, speed)
+    @name = name
+    @hp = hp + 5
+    @attack = attack
+    @defence = defence
+    @speed = speed / 2
     end
 end
 
@@ -55,24 +56,67 @@ tank = Tank.new("Ironclad", 1, 2, 3, 4)
 puts tank.attack() #attack roughly the same as base character
 puts "The ironclad's speed is #{tank.speed()}"
 
-def insert_by_speed(queue, entry)
-  return [entry] if queue.empty?
-  return [entry] + queue if entry[1] >= queue.first[1]
+# def insert_by_speed(queue, entry)
+#   return [entry] if queue.empty?
+#   return [entry] + queue if entry[1] >= queue.first[1]
 
-  [queue.first] + insert_by_speed(queue.drop(1), entry)
+#   [queue.first] + insert_by_speed(queue.drop(1), entry)
+# end
+
+# def make_speed_queue(characters)
+#   return [] if characters.empty?
+
+#   queue = make_speed_queue(characters.drop(1))
+#   character = characters.first
+#   insert_by_speed(queue, [character, character.speed])
+# end
+
+# speed_queue = make_speed_queue([character, rouge, tank])
+# 
+# puts "Speed queue (fastest first):"
+# speed_queue.each do |fighter, fighter_speed|
+#   puts "#{fighter.name}: speed #{fighter_speed}"
+# end
+# 
+
+class TurnQueue
+  attr_reader :player
+  attr_reader :enemy
+  attr_accessor :turnQueue
+  attr_accessor :speedOfLast
+
+  def initialize(player, enemy)
+    @player = player
+    @enemy = enemy
+
+    if player.speed() > enemy.speed()
+      @turnQueue = [player, enemy]
+      @speedOfLast = enemy.speed() + 1
+    else
+      @turnQueue = [enemy, player]
+      @speedOfLast = player.speed() + 1
+    end
+  end
+
+  def getNextInTurn()
+    if @turnQueue.first.speed > @speedOfLast
+      @speedOfLast += 1
+      return @turnQueue.first
+    else
+      nextToMove = @turnQueue.shift
+      @turnQueue = @turnQueue.push(nextToMove)
+      @speedOfLast = nextToMove.speed + 1
+      return nextToMove
+    end
+  end
 end
 
-def make_speed_queue(characters)
-  return [] if characters.empty?
-
-  queue = make_speed_queue(characters.drop(1))
-  character = characters.first
-  insert_by_speed(queue, [character, character.speed])
-end
-
-speed_queue = make_speed_queue([character, rouge, tank])
-
-puts "Speed queue (fastest first):"
-speed_queue.each do |fighter, fighter_speed|
-  puts "#{fighter.name}: speed #{fighter_speed}"
-end
+turnQueue = TurnQueue.new(tank, rouge) 
+puts "Speed of tank: #{tank.speed}"
+puts "#{turnQueue.getNextInTurn.name}"
+puts "#{turnQueue.getNextInTurn.name}"
+puts "#{turnQueue.getNextInTurn.name}"
+puts "#{turnQueue.getNextInTurn.name}"
+puts "#{turnQueue.getNextInTurn.name}"
+puts "#{turnQueue.getNextInTurn.name}"
+puts "#{turnQueue.getNextInTurn.name}"
