@@ -42,6 +42,7 @@ def initializePlayer #first thing that runs
 
   begin
     health = Integer(health)
+    puts "You have #{$pointsToSpend - health} points left to spend."
   rescue ArgumentError
     raise InvalidInput, "Health must be a valid integer"
   end
@@ -52,16 +53,18 @@ def initializePlayer #first thing that runs
 
   begin
     attack = Integer(attack)
+    puts "You have #{$pointsToSpend - health - attack} points left to spend."
   rescue ArgumentError
     raise InvalidInput, "Attack must be a valid integer"
   end
 
   puts "\nPlease select your defence stat:"
 
-  defence = gets.chomp
+  defense = gets.chomp
 
   begin
-    defence = Integer(defence)
+    defense = Integer(defense)
+    puts "You have #{$pointsToSpend - health - attack - defense} points left to spend."
   rescue ArgumentError
     raise InvalidInput, "Defence must be a valid integer"
   end
@@ -72,21 +75,22 @@ def initializePlayer #first thing that runs
 
   begin
     speed = Integer(speed)
+    puts "You have #{$pointsToSpend - health - attack - defense - speed} points left to spend."
   rescue ArgumentError
     raise InvalidInput, "Speed must be a valid integer"
   end
 
-  if (health + attack + defence + speed) > $pointsToSpend
+  if (health + attack + defense + speed) > $pointsToSpend
         raise CharacterTooPowerful, "Your character cannot have that high of stats, sorry."
   else
     if classInput == "p"
-      player = Paladin.new(name, health, attack, defence, speed)
+      player = Paladin.new(name, health, attack, defense, speed)
     elsif classInput == "t"
-      player = Tank.new(name, health, attack, defence, speed)
+      player = Tank.new(name, health, attack, defense, speed)
     elsif classInput == "w"
-      player = Warrior.new(name, health, attack, defence, speed)
+      player = Warrior.new(name, health, attack, defense, speed)
     elsif classInput == "r"
-      player = Rogue.new(name, health, attack, defence, speed)
+      player = Rogue.new(name, health, attack, defense, speed)
     else
       raise ClassInputError, "Something went wrong with the class input."
     end
@@ -114,6 +118,9 @@ def gameplayLoop(player, enemy) #ones we have characters, the gameplay
       end
       puts "\n-------------------------\n"
       sleep 1.5
+      puts "Press enter to continue to next turn."
+      _ = gets.chomp
+      sleep 0.5
     end
 end
 
@@ -160,7 +167,7 @@ class TurnQueue
     else
       nextToMove = @turnQueue.shift
       @turnQueue = @turnQueue.push(nextToMove)
-      @speedOfLast = nextToMove.speed + 1
+      @speedOfLast = nextToMove.speed
       return nextToMove
     end
   end
@@ -169,12 +176,12 @@ end
 def endGame?(player, enemy) #checks and handles if game is ended
     if enemy.getHealth < 1
       puts "Your opponent fell..."
-      sleep 1.5
+      sleep 1.2
       puts "Congrats! You won!!!"
       return true
     elsif player.getHealth < 1
       puts "You took a fatel blow..."
-      sleep 1.5
+      sleep 1.2
       puts "You lost."
       return true
     else
@@ -184,6 +191,22 @@ end
 
 def main #does all of the stuff
     player, enemy = initializePlayer()
+
+    sleep 2
+    puts ""
+
+    puts "Your character stats:\n"
+    sleep 1
+    player.printStats
+    sleep 8
+
+    puts ""
+
+    puts "Your opponents stats:\n"
+    sleep 1
+    enemy.printStats
+    sleep 8
+    puts "\n***BEGIN COMBAT***\n"
 
     gameplayLoop(player, enemy)
 end
